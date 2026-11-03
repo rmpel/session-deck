@@ -85,6 +85,12 @@ contextBridge.exposeInMainWorld('deck', {
   browserUi: () => {},
   launch: async () => null,
   resume: async () => null,
+  conversations: async () => [
+    { id: '3f2a9c1e-8b4d-4e2f-9a6b-1c2d3e4f5a6b', name: 'Vacancy filter block with department facets', cwd: '/Users/me/Local Sites/example-corporate', display: '~/Local Sites/example-corporate', site: 'example-corporate', at: Date.now() - 9 * 60_000, open: true },
+    { id: '7d1e2f3a-4b5c-4d6e-8f9a-0b1c2d3e4f5a', name: 'Clear PHP 8.3 deprecations', cwd: '/Users/me/Local Sites/example-foundation', display: '~/Local Sites/example-foundation', site: 'example-foundation', at: Date.now() - 3 * 3_600_000 },
+    { id: 'a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d', name: null, cwd: '/Users/me/Development/tools', display: '~/Development/tools', site: null, at: Date.now() - 2 * 86_400_000 }
+  ],
+  resumeConversation: async () => null,
   buffer: async () => '\x1b[2m> add a department filter to the vacancy block\x1b[0m\r\n\r\n● Edit render.php\r\n',
   gitRepos: async () => f.repos,
   gitDiff: async () => ({ text: f.diff, truncated: false, error: null }),

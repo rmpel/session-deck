@@ -25,6 +25,7 @@ const SCENARIOS = {
   summary: ["document.querySelector('.card').click()", "[...document.querySelectorAll('.links a')].find(a => a.textContent.trim() === 'Summary').click()"],
   focused: ["document.querySelector('.card').click()"],
   new: ["document.querySelector('.titlebar .newbtn').click()"],
+  resume: ["document.querySelector('.titlebar .newbtn').click()", "document.querySelector('#tab-resume').click()"],
   newdir: ["document.querySelector('.titlebar .newbtn').click()", "document.querySelector('#tab-directory').click()"],
   appearance: ["[...document.querySelectorAll('.titlebar button')].find(b => /Settings/.test(b.textContent)).click()"],
   // Themes are applied from JS now, so a scenario sets the saved settings and reloads.
@@ -76,6 +77,7 @@ const SCENARIOS = {
       'lcars-console-views': [`localStorage.setItem('deck.appearance', JSON.stringify({ skin: 'lcars', theme: 'lcars', mode: 'dark', density: 'small', tileFont: 'medium', termFont: 'medium', views: [{ id: 'a', label: 'Calendar', url: 'https://calendar.google.com' }, { id: 'b', label: 'Mail', url: 'https://mail.google.com' }, { id: 'c', label: 'Gripp', url: 'https://example.gripp.com' }] })); location.reload()`],
       'lcars-console-views-dialog': [`localStorage.setItem('deck.appearance', JSON.stringify({ skin: 'lcars', theme: 'lcars', mode: 'dark', density: 'small', tileFont: 'medium', termFont: 'medium', views: [{ id: 'a', label: 'Calendar', url: 'https://calendar.google.com' }, { id: 'b', label: 'Mail', url: 'https://mail.google.com' }] })); location.reload()`, "document.querySelector('.lc-view--add').click()"],
       'lcars-console-dialog': [set('dark'), "[...document.querySelectorAll('.lc-btn')].find(b => /Settings/.test(b.textContent)).click()"],
+      'lcars-resume': [set('dark'), "[...document.querySelectorAll('.lc-btn')].find(b => /New session/.test(b.textContent)).click()", "document.querySelector('#tab-resume').click()"],
       // Now playing in the strip above the console, also over an open dialog.
       'lcars-nowplaying': [`localStorage.setItem('preview.media', 'ok'); localStorage.setItem('deck.appearance', JSON.stringify({ skin: 'lcars', theme: 'lcars', mode: 'dark', density: 'small', tileFont: 'medium', termFont: 'medium', nowPlaying: true })); location.reload()`, "document.querySelector('.lc-sess').click()"],
       'lcars-nowplaying-dialog': [`localStorage.setItem('preview.media', 'ok'); localStorage.setItem('deck.appearance', JSON.stringify({ skin: 'lcars', theme: 'lcars', mode: 'dark', density: 'small', tileFont: 'medium', termFont: 'medium', nowPlaying: true })); location.reload()`, "[...document.querySelectorAll('.lc-btn')].find(b => /Settings/.test(b.textContent)).click()"]
