@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import FocusedSession from './FocusedSession.jsx'
+import NowPlaying from './NowPlaying.jsx'
 
 /**
  * The LCARS skin as a whole console rather than framed tiles: the sessions are
@@ -191,6 +192,10 @@ export default function LcarsLayout({
 
   return (
     <div className="lcars">
+      {/* In the strip above the console, where the other skins' title bar is. */}
+      <div className="lc-np">
+        <NowPlaying />
+      </div>
       <section className="lc-top">
         <div className="lc-col">
           <div className="lc-block lc-bg-2">

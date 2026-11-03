@@ -125,6 +125,10 @@
   background-repeat: no-repeat;
 }
 [data-skin='cyberdeck'] .closeb:hover { --edge: var(--muted); }
+[data-skin='cyberdeck'] :is(.npcover, .npbtn) {
+  border-radius: 0;
+  clip-path: polygon(4px 0, 100% 0, 100% calc(100% - 4px), calc(100% - 4px) 100%, 0 100%, 0 4px);
+}
 [data-skin='cyberdeck'] :is(.newbtn, .closeb):focus-visible {
   outline: none;
   box-shadow: inset 0 0 0 2px var(--accent);
@@ -194,6 +198,7 @@
 }
 
 [data-skin='hud'] :is(.newbtn, .closeb, .filter, .density, .wincount) { border-radius: 0; }
+[data-skin='hud'] :is(.npcover, .npbtn) { border-radius: 0; }
 
 /* ==================================================================== lcars
    A starship console. The deck is one screen (LcarsLayout.jsx): the sessions
@@ -215,6 +220,8 @@
   /* Antonio is the free face closest to the show's lettering, bundled with
      the app (OFL); the OS's condensed faces stand in if it fails to load. */
   --f-body: 'Antonio Variable', 'Avenir Next Condensed', 'Bahnschrift SemiCondensed', 'Arial Narrow', sans-serif;
+  /* No title bar, but dialogs stay below the strip that holds now playing. */
+  --titlebar-h: 30px;
 }
 .skinframe-fill--1, .lc-1 { fill: var(--tone-1); }
 .skinframe-fill--2, .lc-2 { fill: var(--tone-2); }
@@ -251,6 +258,26 @@
   height: 30px;
   -webkit-app-region: drag;
 }
+/* Now playing, centred in that strip and above the overlays, as in the title
+   bar of the other skins. */
+.lc-np {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 30px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  pointer-events: none;
+  z-index: 11;
+}
+.lc-np .nowplaying { pointer-events: auto; }
+.lc-np button { -webkit-app-region: no-drag; }
+.lc-np .nptext { color: var(--accent); font-size: .85rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; }
+.lc-np .npsource { color: var(--tone-peach); }
+[data-skin='lcars'] .npcover { border-radius: 999px; }
+[data-skin='lcars'] .npbtn { border-radius: 999px; color: var(--tone-2); }
+[data-skin='lcars'] .npbtn:hover { background: var(--tone-2); color: var(--app); }
+@media (max-width: 900px) { .lc-np :is(.nptext, .nptry) { display: none; } }
 .lc-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 /* Left column: stacked blocks, labels at their bottom right, like the panels

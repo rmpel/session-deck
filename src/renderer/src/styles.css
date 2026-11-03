@@ -4,6 +4,7 @@
    theme: "needs you" has to read at a glance even in neon. */
 :root {
   color-scheme: light dark;
+  --titlebar-h: 40px;
   --app: #f5f3f4;
   --chrome: #e6e1e4;
   --card: #fffdfd;
@@ -92,15 +93,25 @@ body {
 .titlebar {
   background: var(--chrome);
   border-bottom: 1px solid var(--line);
-  height: 40px;
+  height: var(--titlebar-h);
   flex: none;
-  display: flex;
+  /* Three columns so the middle one is centred on the bar itself, not on the
+     space left between the sides. `1fr` never shrinks below its content, so a
+     narrow window moves the middle aside instead of overlapping it. */
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
   gap: 14px;
   padding: 0 14px 0 84px; /* room for the traffic lights */
   -webkit-app-region: drag;
 }
 .titlebar button { -webkit-app-region: no-drag; }
+.tbside { display: flex; align-items: center; gap: 14px; white-space: nowrap; }
+.tbside--end { grid-column: 3; justify-content: flex-end; }
+.tbcenter { display: flex; justify-content: center; min-width: 0; }
+/* Above the overlays, so now playing stays usable while a session or a panel
+   is open. Dialogs never reach up here (.overlay), so it covers none of them. */
+.tbcenter { position: relative; z-index: 11; }
 .wintitle { font-size: .8rem; font-weight: 600; color: var(--ink-2); }
 .wincount {
   font-family: var(--f-mono);
@@ -259,19 +270,25 @@ body {
 }
 
 /* ---------- overlays ---------- */
+/* The scrim covers the whole window, title bar included, but dialogs sit in
+   the area below the title bar and can never grow into it: the one cell is
+   that area exactly, and nothing in it may be taller or wider — not even a
+   remembered size from a larger window. */
 .overlay {
   position: fixed;
   inset: 0;
   background: color-mix(in srgb, var(--app) 82%, transparent);
   backdrop-filter: blur(3px);
   display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
   place-items: center;
-  padding: 20px;
+  padding: calc(var(--titlebar-h) + 20px) 20px 20px;
   z-index: 10;
   /* Dialogs can sit over the title bar, which drags the window; without
      opting out, clicks there moved the window instead of reaching them. */
   -webkit-app-region: no-drag;
 }
+.overlay > * { max-height: 100%; max-width: 100%; }
 .focused, .picker {
   width: 100%;
   background: var(--card);
@@ -285,14 +302,14 @@ body {
 /* Large by default and drag-resizable from the corner; the terminal refits. */
 .focused {
   width: min(1180px, 100%);
-  height: min(820px, calc(100vh - 40px));
+  height: min(820px, 100%);
   min-width: min(560px, 100%);
-  min-height: 360px;
+  min-height: min(360px, 100%);
   max-width: 100%;
-  max-height: calc(100vh - 40px);
+  max-height: 100%;
   resize: both;
 }
-.picker { max-width: 460px; max-height: 70vh; }
+.picker { max-width: 460px; max-height: min(70vh, 100%); }
 
 .fhead {
   padding: 12px 15px;
@@ -761,6 +778,64 @@ body {
 
 /* ---------- title bar, links ---------- */
 .titlebtn { margin-left: 0; -webkit-app-region: no-drag; }
+
+/* ---------- now playing ---------- */
+/* The text stays draggable like the rest of the title bar; only buttons are not. */
+.nowplaying {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  max-width: 340px;
+}
+/* The player's icon, then the cover. */
+.npart { flex: none; display: flex; align-items: center; gap: 6px; }
+.npapp { flex: none; width: 18px; height: 18px; }
+.npcover {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 3px;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  background: var(--line);
+  color: var(--muted);
+}
+.npcover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.nptext {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: .72rem;
+  color: var(--ink-2);
+}
+.npbuttons { display: flex; flex: none; }
+.npbtn {
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+.npbtn:hover { color: var(--ink); background: var(--line); }
+.npbtn:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.npsource { color: var(--muted); }
+/* Narrow windows keep the cover and the buttons, and drop the words. */
+/* Exact centring needs both sides as wide as the wider one. Narrower than
+   this, the middle centres between the sides instead, without its text; near
+   the minimum width there is no room left for it at all. */
+@media (max-width: 900px) {
+  .titlebar { grid-template-columns: auto 1fr auto; }
+  .nptext, .nptry { display: none; }
+}
+@media (max-width: 800px) { .tbcenter { display: none; } }
 .links .todolink { color: var(--need); font-weight: 600; }
 .links .proclink { color: var(--work); }
 
